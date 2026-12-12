@@ -835,3 +835,20 @@
 
   layout(); mark();
 })();
+
+/* S02：Adding Information の1行（.addrow）は、端末の字の幅に合わせて、1行に収まるまで字を小さくする */
+(function(){
+  function fit(sl){
+    sl.querySelectorAll('.addrow').forEach(r=>{
+      r.style.fontSize='';
+      let fs=parseFloat(getComputedStyle(r).fontSize), n=0;
+      const max=r.parentElement.clientWidth;
+      while(r.offsetWidth>max && fs>14 && n<40){ fs-=0.5; r.style.fontSize=fs+'px'; n++; }
+    });
+  }
+  const all=()=>document.querySelectorAll('section.slide.on').forEach(fit);
+  const obs=new MutationObserver(ms=>ms.forEach(m=>{ if(m.target.classList.contains('on')) fit(m.target); }));
+  document.querySelectorAll('section.slide').forEach(s=>obs.observe(s,{attributes:true,attributeFilter:['class']}));
+  all(); window.addEventListener('load',all);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+})();
