@@ -1,0 +1,9 @@
+{
+  "name": "Atelier English",
+  "short_name": "Atelier English",
+  "start_url": "./index.html",
+  "scope": "/atelier-english-s02/",
+  "display": "standalone",
+  "background_color": "#1A1A2E",
+  "theme_color": "#1A1A2E"
+}
